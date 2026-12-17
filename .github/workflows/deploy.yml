@@ -28,7 +28,12 @@ jobs:
           cp -R Task-1-Portfolio/. _site/
           mkdir -p _site/Task-2
           cp -R Task-2/. _site/Task-2/
-
+- name: Verify website files
+  run: |
+    echo "Website root:"
+    ls -la _site
+    echo "Task 2 folder:"
+    ls -la _site/Task-2
       - name: Upload website files
         uses: actions/upload-pages-artifact@v4
         with:
