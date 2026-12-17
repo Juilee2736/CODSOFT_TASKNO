@@ -1,0 +1,134 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="A responsive To-Do List application">
+    <title>TaskFlow | To-Do List</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+
+    <div class="app">
+        <header class="topbar">
+            <a href="#" class="brand">Task<span>Flow.</span></a>
+            <button id="themeToggle" class="theme-toggle" aria-label="Toggle dark mode">🌙</button>
+        </header>
+
+        <main>
+            <section class="welcome">
+                <p class="eyebrow">YOUR PERSONAL TASK MANAGER</p>
+                <h1>Make today <span>count.</span></h1>
+                <p>Organize your tasks, stay focused and get things done.</p>
+            </section>
+
+            <section class="stats">
+                <article class="stat-card">
+                    <span class="stat-icon">📋</span>
+                    <div><p>Total Tasks</p><h2 id="totalCount">0</h2></div>
+                </article>
+                <article class="stat-card">
+                    <span class="stat-icon">⏳</span>
+                    <div><p>Pending</p><h2 id="pendingCount">0</h2></div>
+                </article>
+                <article class="stat-card">
+                    <span class="stat-icon">✅</span>
+                    <div><p>Completed</p><h2 id="completedCount">0</h2></div>
+                </article>
+            </section>
+
+            <section class="task-panel">
+                <div class="panel-heading">
+                    <div>
+                        <p class="eyebrow">PLAN YOUR DAY</p>
+                        <h2 id="formHeading">Add a new task</h2>
+                    </div>
+                    <span class="heading-icon">✦</span>
+                </div>
+
+                <form id="taskForm">
+                    <label for="taskInput">Task name</label>
+                    <input type="text" id="taskInput" placeholder="What do you need to do?" maxlength="100" required>
+
+                    <div class="form-row">
+                        <div>
+                            <label for="categoryInput">Category</label>
+                            <select id="categoryInput">
+                                <option value="Personal">Personal</option>
+                                <option value="Study">Study</option>
+                                <option value="Work">Work</option>
+                                <option value="Shopping">Shopping</option>
+                                <option value="Other">Other</option>
+                            </select>
+                        </div>
+                        <div>
+                            <label for="priorityInput">Priority</label>
+                            <select id="priorityInput">
+                                <option value="Low">Low</option>
+                                <option value="Medium" selected>Medium</option>
+                                <option value="High">High</option>
+                            </select>
+                        </div>
+                        <div>
+                            <label for="dateInput">Due date</label>
+                            <input type="date" id="dateInput">
+                        </div>
+                    </div>
+
+                    <div id="otherCategoryBox" class="other-category-box hidden">
+                        <label for="otherCategoryInput">Enter your category</label>
+                        <input type="text" id="otherCategoryInput"
+                               placeholder="e.g. Health, Fitness, Family"
+                               maxlength="40">
+                    </div>
+
+                    <div class="form-actions">
+                        <button type="submit" class="primary-btn" id="submitBtn">+ Add Task</button>
+                        <button type="button" class="cancel-btn hidden" id="cancelEdit">Cancel</button>
+                    </div>
+                </form>
+            </section>
+
+            <section class="tasks-section">
+                <div class="tasks-heading">
+                    <div>
+                        <p class="eyebrow">YOUR SCHEDULE</p>
+                        <h2>My Tasks</h2>
+                    </div>
+                    <span id="taskLabel" class="task-label">0 tasks</span>
+                </div>
+
+                <div class="toolbar">
+                    <input type="search" id="searchInput" placeholder="🔍 Search tasks...">
+                    <select id="filterInput" aria-label="Filter tasks">
+                        <option value="All">All Tasks</option>
+                        <option value="Pending">Pending</option>
+                        <option value="Completed">Completed</option>
+                    </select>
+                    <select id="categoryFilter" aria-label="Filter categories">
+                        <option value="All">All Categories</option>
+                        <option value="Personal">Personal</option>
+                        <option value="Study">Study</option>
+                        <option value="Work">Work</option>
+                        <option value="Shopping">Shopping</option>
+                        <option value="Other">Other</option>
+                    </select>
+                </div>
+
+                <div id="taskList" class="task-list"></div>
+                <p id="emptyMessage" class="empty-message">✨ No tasks yet. Add your first task above!</p>
+            </section>
+        </main>
+
+        <footer>
+            Made with <span>♥</span> and focus. © <span id="year"></span> TaskFlow
+        </footer>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
