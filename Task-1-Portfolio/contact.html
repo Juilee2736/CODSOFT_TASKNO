@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Juilee Mhatre's personal portfolio website">
+  <title>Contact | Juilee Mhatre</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="site-header" id="top">
+  <nav class="navbar container" aria-label="Main navigation">
+    <button class="menu-toggle" id="menuToggle" aria-label="Open navigation menu" aria-expanded="false">
+      <span></span><span></span><span></span>
+    </button>
+    <ul class="nav-links" id="navLinks">
+      <li><a class="nav-link" href="index.html">Home</a></li><li><a class="nav-link" href="about.html">About</a></li><li><a class="nav-link" href="skills.html">Skills</a></li><li><a class="nav-link" href="projects.html">Projects</a></li><li><a class="nav-link" href="resume.html">Resume</a></li><li><a class="nav-link active nav-contact" href="contact.html">Contact <span>↗</span></a></li>
+    </ul>
+  </nav>
+</header>
+<main>
+  <section class="section contact-section" id="contact">
+<div class="container contact-grid">
+<div class="contact-copy">
+<p class="eyebrow">GET IN TOUCH</p>
+<h2>Have an idea?<br/><span class="gradient-text">Let's talk.</span></h2>
+<p>I'm open to connecting with fellow learners, developers and people working on interesting projects.</p>
+
+<div class="contact-details">
+    <a href="https://mail.google.com/mail/?view=cm&amp;fs=1&amp;to=juinm2910@gmail.com"
+       target="_blank"
+       rel="noopener noreferrer">
+        <span>EMAIL</span>juinm2910@gmail.com ↗
+    </a>
+
+    <a href="https://www.linkedin.com/" rel="noopener" target="_blank">
+        <span>LINKEDIN</span>Visit my profile ↗
+    </a>
+
+    <a href="https://github.com/Juilee2736?tab=repositories" rel="noopener" target="_blank">
+        <span>GITHUB</span>Explore my repositories ↗
+    </a>
+</div>
+
+</div>
+<form class="contact-form" id="contactForm" novalidate="">
+<h3>Send a message</h3>
+<label for="name">Your name</label><input id="name" minlength="2" name="name" placeholder="Enter your name" required="" type="text"/>
+<label for="email">Email address</label><input id="email" name="email" placeholder="you@example.com" required="" type="email"/>
+<label for="message">Message</label><textarea id="message" minlength="10" name="message" placeholder="Tell me what you have in mind..." required="" rows="5"></textarea>
+<p class="form-message" id="formMessage" role="status"></p>
+<button class="btn btn-primary submit-btn" type="submit">Validate message <span>↗</span></button>
+</form>
+</div>
+</section>
+</main>
+<footer class="footer">
+  <div class="container footer-inner">
+    <a class="logo" href="index.html">JM<span>.</span></a>
+    <p>Designed & built with curiosity. © <span id="year"></span> Juilee Mhatre</p>
+    <a href="#top" class="back-top">Back to top ↑</a>
+  </div>
+</footer>
+<script src="script.js"></script>
+</body>
+</html>
