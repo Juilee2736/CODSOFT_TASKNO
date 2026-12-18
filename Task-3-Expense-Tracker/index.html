@@ -1,0 +1,176 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Personal Expense Tracker">
+    <title>Expense Tracker | My Finance</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <header class="header">
+        <div class="logo">💰 Expense<span>Track</span></div>
+        <p>Manage your money smartly!</p>
+    </header>
+
+    <main class="container">
+
+        <section class="welcome">
+            <div>
+                <h1>Financial Dashboard</h1>
+                <p>Track your income and expenses in one place.</p>
+            </div>
+            <div class="today" id="today"></div>
+        </section>
+
+        <!-- Summary Cards -->
+        <section class="summary">
+
+            <div class="summary-card balance">
+                <div class="card-icon">💳</div>
+                <p>Current Balance</p>
+                <h2 id="balance">₹0.00</h2>
+            </div>
+
+            <div class="summary-card income">
+                <div class="card-icon">📈</div>
+                <p>Total Income</p>
+                <h2 id="totalIncome">₹0.00</h2>
+            </div>
+
+            <div class="summary-card expense">
+                <div class="card-icon">📉</div>
+                <p>Total Expenses</p>
+                <h2 id="totalExpense">₹0.00</h2>
+            </div>
+
+        </section>
+
+        <section class="content-grid">
+
+            <!-- Add Transaction Form -->
+            <div class="panel form-panel">
+                <h2 id="formTitle">➕ Add Transaction</h2>
+
+                <form id="transactionForm">
+
+                    <label for="title">Transaction Title</label>
+                    <input type="text" id="title"
+                        placeholder="e.g. Shopping, Salary" required>
+
+                    <label for="amount">Amount (₹)</label>
+                    <input type="number" id="amount"
+                        placeholder="Enter amount" min="0.01"
+                        step="0.01" required>
+
+                    <label for="type">Transaction Type</label>
+                    <select id="type" required>
+                        <option value="income">Income</option>
+                        <option value="expense">Expense</option>
+                    </select>
+
+                    
+<label for="category">Category</label>
+<select id="category" required>
+    <option value="Salary">Salary</option>
+    <option value="Business">Business</option>
+    <option value="Investment">Investment</option>
+    <option value="Food">Food</option>
+    <option value="Shopping">Shopping</option>
+    <option value="Travel">Travel</option>
+    <option value="Education">Education</option>
+    <option value="Bills">Bills</option>
+    <option value="Entertainment">Entertainment</option>
+    <option value="Health">Health</option>
+    <option value="Other">Other</option>
+</select>
+
+<div id="customCategoryBox" hidden>
+    <label for="customCategory">Enter Custom Category</label>
+    <input type="text" id="customCategory"
+        placeholder="Enter your category">
+</div>
+
+
+                    <label for="date">Date</label>
+                    <input type="date" id="date" required>
+
+                    <div class="form-buttons">
+                        <button type="submit" id="submitBtn" class="add-btn">
+                            Add Transaction
+                        </button>
+                        <button type="button" id="cancelBtn"
+                            class="cancel-btn" hidden>
+                            Cancel
+                        </button>
+                    </div>
+
+                </form>
+            </div>
+
+            <!-- Transaction History -->
+            <div class="panel history-panel">
+
+                <div class="history-heading">
+                    <div>
+                        <h2>📋 Transactions</h2>
+                        <p>Your recent financial activities</p>
+                    </div>
+                </div>
+
+                <div class="filters">
+                    <input type="search" id="search"
+                        placeholder="🔍 Search transactions...">
+
+                    <select id="filterType">
+                        <option value="all">All Transactions</option>
+                        <option value="income">Income</option>
+                        <option value="expense">Expenses</option>
+                    </select>
+
+                    <select id="filterCategory">
+                        <option value="all">All Categories</option>
+                    </select>
+                </div>
+
+                <div class="table-wrapper">
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>Title</th>
+                                <th>Category</th>
+                                <th>Date</th>
+                                <th>Amount</th>
+                                <th>Actions</th>
+                            </tr>
+                        </thead>
+                        <tbody id="transactionList">
+                        </tbody>
+                    </table>
+                </div>
+
+                <div id="emptyMessage" class="empty-message">
+                    <span>📭</span>
+                    <h3>No transactions yet!</h3>
+                    <p>Add your first income or expense.</p>
+                </div>
+
+            </div>
+
+        </section>
+
+       <footer>
+    <h3>💰 ExpenseTrack</h3>
+    <p>Smart Money Management Starts Here!</p>
+    <p>Track Better. Spend Smarter. Save More.</p>
+    <div class="footer-line"></div>
+    <p>© 2026 ExpenseTrack</p>
+</footer>
+
+    </main>
+
+    <script src="script.js"></script>
+</body>
+</html>
