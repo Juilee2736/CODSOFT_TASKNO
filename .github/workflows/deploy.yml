@@ -1,5 +1,5 @@
 
-name: Deploy Task 1 and Task 2
+name: Deploy Task 1, Task 2 and Task 3
 
 on:
   push:
@@ -25,15 +25,10 @@ jobs:
       - name: Prepare website files
         run: |
           mkdir -p _site/Task-2
+          mkdir -p _site/Task-3-Expense-Tracker
           cp -R Task-1-Portfolio/. _site/
           cp -R Task-2/. _site/Task-2/
-
-      - name: Verify website files
-        run: |
-          echo "Website root:"
-          ls -la _site
-          echo "Task 2 folder:"
-          ls -la _site/Task-2
+          cp -R Task-3-Expense-Tracker/. _site/Task-3-Expense-Tracker/
 
       - name: Upload website files
         uses: actions/upload-pages-artifact@v4
@@ -51,4 +46,3 @@ jobs:
       - name: Deploy to GitHub Pages
         id: deployment
         uses: actions/deploy-pages@v4
-        
